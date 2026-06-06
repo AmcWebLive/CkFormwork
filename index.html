@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CK Formwork Constructions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bp:#0a2540;        /* blueprint deep navy */
+  --bp2:#0d3354;
+  --line:#5b9bd5;      /* blueprint line blue */
+  --line2:#8fc1ec;
+  --accent:#e8a85c;    /* CK orange */
+  --accent2:#c17f3a;
+  --concrete:#b5b5aa;
+  --formwork:#e8a85c;
+  --reo:#5a9fd4;
+  --ground:#c8a870;
+  --bg:#061829;
+  --text:#dce8f2;
+  --paper:rgba(91,155,213,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+
+/* blueprint grid backdrop */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(91,155,213,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(91,155,213,0.05) 1px,transparent 1px);
+  background-size:32px 32px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:15px 40px;background:rgba(6,24,41,0.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(91,155,213,0.2);}
+.logo{font-family:'Bebas Neue',cursive;font-size:1.85rem;letter-spacing:4px;color:var(--accent);text-decoration:none;}
+.logo span{color:#fff;}
+.nlinks{display:flex;gap:26px;list-style:none;}
+.nlinks a{color:rgba(220,232,242,0.6);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;}
+.nlinks a:hover{color:var(--accent);}
+.cta{background:var(--accent2);color:#fff;border:none;padding:10px 22px;font-family:'Barlow',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+.cta:hover{background:var(--accent);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:120px 24px 60px;z-index:1;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:5px;color:var(--line);text-transform:uppercase;margin-bottom:18px;opacity:0.8;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.6rem,7vw,6rem);font-weight:900;line-height:0.92;text-align:center;letter-spacing:2px;text-transform:uppercase;color:#fff;}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-sub{margin-top:22px;font-size:0.95rem;color:rgba(220,232,242,0.55);letter-spacing:1px;text-align:center;max-width:560px;line-height:1.6;}
+.hero-hint{margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:3px;color:rgba(143,193,236,0.5);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;animation:bob 2s infinite;}
+.hint-arrow{width:1px;height:36px;background:linear-gradient(transparent,var(--line));}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* MAIN BUILDING SECTION */
+.build-wrap{position:relative;z-index:1;padding:60px 24px 120px;max-width:1100px;margin:0 auto;}
+.bhead{text-align:center;margin-bottom:14px;}
+.bhead .tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:4px;color:var(--line);text-transform:uppercase;}
+.bhead h2{font-family:'Bebas Neue',cursive;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:5px;color:#fff;margin-top:6px;}
+.bhead p{color:rgba(220,232,242,0.5);font-size:0.9rem;margin-top:8px;max-width:520px;margin-inline:auto;line-height:1.6;}
+
+.section-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:40px;}
+@media(max-width:860px){.section-layout{grid-template-columns:1fr;gap:30px;}}
+
+/* SVG building wrapper */
+.svg-frame{position:relative;border:1px solid rgba(91,155,213,0.25);background:linear-gradient(160deg,rgba(13,51,84,0.5),rgba(6,24,41,0.5));padding:18px;}
+.svg-corner{position:absolute;width:12px;height:12px;border-color:var(--line);}
+.svg-corner.tl{top:6px;left:6px;border-top:2px solid;border-left:2px solid;}
+.svg-corner.tr{top:6px;right:6px;border-top:2px solid;border-right:2px solid;}
+.svg-corner.bl{bottom:6px;left:6px;border-bottom:2px solid;border-left:2px solid;}
+.svg-corner.br{bottom:6px;right:6px;border-bottom:2px solid;border-right:2px solid;}
+.frame-label{position:absolute;bottom:-1px;right:18px;background:var(--bg);padding:2px 10px;font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--line);text-transform:uppercase;transform:translateY(50%);}
+
+#bldg{display:block;width:100%;height:auto;cursor:default;}
+.zone{cursor:pointer;transition:opacity 0.25s;}
+.zone:hover .zfill{opacity:0.55;}
+.zone:hover .zlabel{fill:#fff;}
+.zone:hover .zlabel-bg{opacity:1;}
+.zfill{opacity:0.12;transition:opacity 0.25s;}
+.zlabel-bg{opacity:0.85;transition:opacity 0.25s;}
+.zlabel{transition:fill 0.2s;}
+.zone.sel .zfill{opacity:0.5;}
+.zedge{transition:stroke-width 0.2s;}
+.zone:hover .zedge{stroke-width:2.5;}
+
+/* side legend */
+.legend{display:flex;flex-direction:column;gap:10px;}
+.legend h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+.legend p.intro{font-size:0.85rem;color:rgba(220,232,242,0.5);line-height:1.6;margin-bottom:10px;}
+.lrow{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid rgba(91,155,213,0.18);background:var(--paper);cursor:pointer;transition:all 0.2s;text-align:left;}
+.lrow:hover{border-color:var(--accent);background:rgba(232,168,92,0.06);transform:translateX(4px);}
+.lswatch{width:34px;height:34px;flex-shrink:0;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:1.1rem;color:#06121f;}
+.ltext{flex:1;}
+.lname{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:1.5px;text-transform:uppercase;color:#fff;}
+.ldesc{font-size:0.72rem;color:rgba(220,232,242,0.5);margin-top:1px;}
+.larrow{color:var(--line);font-size:1rem;opacity:0.5;transition:all 0.2s;}
+.lrow:hover .larrow{opacity:1;color:var(--accent);transform:translateX(3px);}
+
+/* STATS */
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto 0;border:1px solid rgba(91,155,213,0.2);}
+.stat{padding:26px 18px;text-align:center;border-right:1px solid rgba(91,155,213,0.15);}
+.stat:last-child{border-right:none;}
+.snum{font-family:'Bebas Neue',cursive;font-size:2.6rem;color:var(--accent);line-height:1;}
+.slbl{font-size:0.64rem;letter-spacing:2px;text-transform:uppercase;color:rgba(220,232,242,0.5);margin-top:3px;}
+
+/* DETAIL SECTIONS */
+.detail{position:relative;z-index:1;padding:90px 24px;border-top:1px solid rgba(91,155,213,0.12);scroll-margin-top:70px;}
+.detail-in{max-width:1000px;margin:0 auto;}
+.d-top{display:flex;align-items:baseline;gap:18px;margin-bottom:8px;flex-wrap:wrap;}
+.d-idx{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:3px;padding:4px 12px;border:1px solid;text-transform:uppercase;}
+.d-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;text-transform:uppercase;letter-spacing:1px;line-height:1;}
+.d-lead{font-size:1rem;line-height:1.8;color:rgba(220,232,242,0.62);max-width:680px;margin:18px 0 36px;}
+.d-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;}
+@media(max-width:760px){.d-grid{grid-template-columns:1fr;gap:28px;}}
+.d-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.d-spec{padding:14px 16px;background:var(--paper);border-left:2px solid;}
+.d-sk{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(220,232,242,0.4);margin-bottom:4px;}
+.d-sv{font-size:0.88rem;font-weight:600;color:#fff;}
+.d-components{border:1px solid rgba(91,155,213,0.2);background:linear-gradient(160deg,rgba(13,51,84,0.4),rgba(6,24,41,0.3));padding:24px;}
+.d-components h4{font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--line);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.d-components h4::before{content:'';width:18px;height:1px;background:var(--line);}
+.d-components ul{list-style:none;}
+.d-components li{padding:9px 0;border-bottom:1px solid rgba(91,155,213,0.1);font-size:0.86rem;color:rgba(220,232,242,0.72);display:flex;align-items:flex-start;gap:10px;}
+.d-components li:last-child{border-bottom:none;}
+.d-components li b{color:#fff;font-weight:600;}
+.dot{width:6px;height:6px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+.backlink{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--line);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.backlink:hover{color:var(--accent);}
+
+/* tint per discipline */
+.t-concrete{--c:var(--concrete);} .t-formwork{--c:var(--formwork);}
+.t-reo{--c:var(--reo);} .t-ground{--c:var(--ground);}
+.tinted .d-idx{color:var(--c);border-color:var(--c);}
+.tinted .d-title{color:var(--c);}
+.tinted .d-spec{border-color:var(--c);}
+.tinted .dot{background:var(--c);}
+
+/* SERVICES */
+.svc-sec{position:relative;z-index:1;padding:80px 24px;border-top:1px solid rgba(91,155,213,0.12);}
+.svc-in{max-width:1100px;margin:0 auto;}
+/* projects */
+.proj-sec{position:relative;z-index:1;padding:80px 24px;border-top:1px solid rgba(91,155,213,0.12);}
+.proj-in{max-width:1100px;margin:0 auto;}
+.proj-in .tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:4px;color:var(--line);text-transform:uppercase;}
+.proj-in h2{font-family:'Bebas Neue',cursive;font-size:2.3rem;letter-spacing:4px;margin:6px 0 30px;color:#fff;}
+.proj-group{margin-bottom:42px;}
+.proj-group:last-child{margin-bottom:0;}
+.pg-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.pg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.pg-dot.live{background:#5fd08a;box-shadow:0 0 0 0 rgba(95,208,138,0.6);animation:pulse 2.2s infinite;}
+.pg-dot.up{background:var(--accent);}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,208,138,0.55);}70%{box-shadow:0 0 0 9px rgba(95,208,138,0);}100%{box-shadow:0 0 0 0 rgba(95,208,138,0);}}
+.pg-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;text-transform:uppercase;color:#fff;}
+.pg-count{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:rgba(220,232,242,0.4);letter-spacing:1px;}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.pcard{border:1px solid rgba(91,155,213,0.18);background:linear-gradient(160deg,rgba(13,51,84,0.4),rgba(6,24,41,0.3));padding:20px;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;}
+.pcard:hover{border-color:var(--accent);transform:translateY(-3px);}
+.pcard::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;}
+.pcard.live::before{background:#5fd08a;}
+.pcard.up::before{background:var(--accent);}
+.pc-status{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;display:inline-block;margin-bottom:12px;}
+.pc-status.live{color:#5fd08a;border:1px solid rgba(95,208,138,0.4);}
+.pc-status.up{color:var(--accent);border:1px solid rgba(232,168,92,0.4);}
+.pc-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:0.5px;color:#fff;line-height:1.1;margin-bottom:4px;}
+.pc-loc{font-size:0.78rem;color:var(--line);margin-bottom:12px;}
+.pc-desc{font-size:0.82rem;color:rgba(220,232,242,0.55);line-height:1.6;margin-bottom:14px;}
+.pc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.pc-tag{font-size:0.66rem;letter-spacing:1px;text-transform:uppercase;color:rgba(220,232,242,0.6);background:rgba(91,155,213,0.1);border:1px solid rgba(91,155,213,0.18);padding:3px 8px;}
+.pc-bar{height:5px;background:rgba(91,155,213,0.14);overflow:hidden;}
+.pc-bar span{display:block;height:100%;background:#5fd08a;}
+.pc-prog{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:rgba(220,232,242,0.45);margin-top:5px;letter-spacing:1px;}
+.pc-start{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:rgba(232,168,92,0.8);letter-spacing:1px;display:flex;align-items:center;gap:6px;}
+.pc-start::before{content:'';width:14px;height:1px;background:var(--accent);}
+.svc-in .tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:4px;color:var(--line);text-transform:uppercase;}
+.svc-in h2{font-family:'Bebas Neue',cursive;font-size:2.3rem;letter-spacing:4px;margin:6px 0 36px;color:#fff;}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;}
+.svc{padding:24px 20px;background:var(--paper);border:1px solid rgba(91,155,213,0.14);transition:all 0.2s;position:relative;}
+.svc:hover{border-color:var(--accent);background:rgba(232,168,92,0.05);}
+.svcn{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--line);position:absolute;top:16px;right:18px;letter-spacing:1px;}
+.svc h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:7px;}
+.svc p{font-size:0.78rem;color:rgba(220,232,242,0.5);line-height:1.6;}
+
+/* CONTACT */
+.contact-sec{position:relative;z-index:1;padding:80px 24px;border-top:1px solid rgba(91,155,213,0.12);}
+.contact-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+@media(max-width:760px){.contact-in{grid-template-columns:1fr;gap:36px;}}
+.cl h2{font-family:'Bebas Neue',cursive;font-size:2.6rem;letter-spacing:4px;line-height:1;margin-bottom:16px;color:#fff;}
+.cl p{color:rgba(220,232,242,0.5);line-height:1.7;font-size:0.88rem;margin-bottom:26px;}
+.cdet{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start;}
+.cdi{width:32px;height:32px;border:1px solid var(--accent2);display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;color:var(--accent);}
+.cdt{font-size:0.82rem;color:rgba(220,232,242,0.62);line-height:1.5;}
+.cdl{font-weight:700;font-size:0.64rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:2px;}
+.cform{border:1px solid rgba(91,155,213,0.2);padding:32px;background:linear-gradient(160deg,rgba(13,51,84,0.4),rgba(6,24,41,0.3));}
+.cform h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+.fg{margin-bottom:13px;}
+.fg label{display:block;font-size:0.64rem;letter-spacing:2px;text-transform:uppercase;color:rgba(220,232,242,0.4);margin-bottom:5px;}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(6,24,41,0.6);border:1px solid rgba(91,155,213,0.25);color:var(--text);padding:11px 13px;font-family:'Barlow',sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.2s;resize:vertical;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent);}
+.fg select option{background:#0a2540;}
+.fg textarea{height:88px;}
+.submit{width:100%;background:var(--accent2);border:none;color:#fff;padding:13px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;margin-top:6px;}
+.submit:hover{background:var(--accent);}
+
+footer{position:relative;z-index:1;background:#040f1c;border-top:1px solid rgba(91,155,213,0.15);padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.flogo{font-family:'Bebas Neue',cursive;font-size:1.35rem;letter-spacing:4px;color:var(--accent);}
+.flogo span{color:rgba(255,255,255,0.4);}
+.ftxt{font-size:0.7rem;color:rgba(220,232,242,0.3);text-align:center;letter-spacing:0.5px;line-height:1.5;}
+.flinks{display:flex;gap:20px;}
+.flinks a{font-size:0.7rem;color:rgba(220,232,242,0.35);text-decoration:none;letter-spacing:1px;transition:color 0.2s;}
+.flinks a:hover{color:var(--accent);}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:680px){
+  nav{padding:13px 18px;}
+  .nlinks{display:none;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><span>CK</span> FORMWORK</a>
+  <ul class="nlinks">
+    <li><a href="#building">The Build</a></li>
+    <li><a href="#concrete">Concrete</a></li>
+    <li><a href="#formwork">Formwork</a></li>
+    <li><a href="#reo">Reo</a></li>
+    <li><a href="#groundworks">Groundworks</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="cta" onclick="document.getElementById('contact').scrollIntoView()">Get a Quote</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">// Concrete Structure Subcontractors — Victoria, AU</div>
+  <h1>We build it<br>from the <em>ground up.</em></h1>
+  <p class="hero-sub">Groundworks, steel reinforcement, formwork and concrete — CK Formwork self-performs every layer of your structure. Explore the build below.</p>
+  <div class="hero-hint"><span>Explore the structure</span><div class="hint-arrow"></div></div>
+</section>
+
+<!-- BUILDING + LEGEND -->
+<section class="build-wrap" id="building">
+  <div class="bhead reveal">
+    <div class="tag">// Interactive Section Drawing</div>
+    <h2>THE CK STRUCTURE</h2>
+    <p>A four-level concrete building with basement — plus the tower crane and concrete placing boom we run on site. Click any level or item of plant to explore what we self-perform.</p>
+  </div>
+
+  <div class="section-layout reveal">
+    <!-- BUILDING SVG -->
+    <div class="svg-frame">
+      <span class="svg-corner tl"></span><span class="svg-corner tr"></span>
+      <span class="svg-corner bl"></span><span class="svg-corner br"></span>
+      <span class="frame-label">DWG-01 / Section A-A</span>
+      <svg id="bldg" viewBox="0 -130 470 750" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#5b9bd5" stroke-width="0.6" opacity="0.4"/>
+          </pattern>
+          <pattern id="soilpat" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="0.9" fill="#c8a870" opacity="0.5"/>
+            <circle cx="10" cy="8" r="0.7" fill="#c8a870" opacity="0.4"/>
+            <circle cx="6" cy="11" r="0.8" fill="#c8a870" opacity="0.45"/>
+          </pattern>
+          <marker id="arrowhead" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#5b9bd5"/>
+          </marker>
+        </defs>
+
+        <!-- ground line (datum) -->
+        <line x1="0" y1="358" x2="470" y2="358" stroke="#c8a870" stroke-width="1.2" stroke-dasharray="6,4" opacity="0.7"/>
+        <text x="6" y="352" font-family="'JetBrains Mono',monospace" font-size="8" fill="#c8a870" opacity="0.8">GL ±0.00</text>
+
+        <!-- ===================== CONCRETE PUMP / PLACING BOOM (behind building) ===================== -->
+        <g class="zone equip t-concrete" data-target="concrete">
+          <!-- riser mast behind centre of building, full height down to footing -->
+          <rect class="zfill" x="248" y="-50" width="12" height="546" fill="#e8a85c"/>
+          <rect x="248" y="-50" width="12" height="546" fill="none" stroke="#e8a85c" stroke-width="1.3" class="zedge"/>
+          <!-- mast lacing -->
+          <g stroke="#e8a85c" stroke-width="0.6" opacity="0.55">
+            <line x1="248" y1="-34" x2="260" y2="-18"/><line x1="260" y1="-34" x2="248" y2="-18"/>
+            <line x1="248" y1="-2" x2="260" y2="14"/><line x1="260" y1="-2" x2="248" y2="14"/>
+            <line x1="248" y1="30" x2="260" y2="46"/><line x1="260" y1="30" x2="248" y2="46"/>
+            <line x1="248" y1="62" x2="260" y2="78"/><line x1="260" y1="62" x2="248" y2="78"/>
+            <line x1="248" y1="120" x2="260" y2="140"/><line x1="260" y1="120" x2="248" y2="140"/>
+            <line x1="248" y1="200" x2="260" y2="220"/><line x1="260" y1="200" x2="248" y2="220"/>
+            <line x1="248" y1="300" x2="260" y2="320"/><line x1="260" y1="300" x2="248" y2="320"/>
+            <line x1="248" y1="400" x2="260" y2="420"/><line x1="260" y1="400" x2="248" y2="420"/>
+          </g>
+          <!-- placing boom head at top of mast -->
+          <circle cx="254" cy="-50" r="6" fill="#0a2540" stroke="#e8a85c" stroke-width="1.3"/>
+          <!-- articulated boom reaching LEFT and draping over the roof -->
+          <polyline points="254,-50 234,-86 150,-96 120,-72" fill="none" stroke="#e8a85c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="234" cy="-86" r="3" fill="#e8a85c"/>
+          <circle cx="150" cy="-96" r="3" fill="#e8a85c"/>
+          <!-- flexible end hose dropping over the top onto the pour -->
+          <path d="M120,-72 Q112,-54 118,-36 Q124,-20 116,-2" fill="none" stroke="#e8a85c" stroke-width="1.4" stroke-dasharray="3,3"/>
+          <circle cx="116" cy="-2" r="2.5" fill="#e8a85c"/>
+          <!-- label -->
+          <rect class="zlabel-bg" x="262" y="-96" width="96" height="18" fill="#0a2540" stroke="#e8a85c" stroke-width="0.8"/>
+          <text class="zlabel" x="310" y="-83" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="10.5" fill="#e8a85c" letter-spacing="0.8">PLACING BOOM</text>
+        </g>
+
+        <!-- ===================== LEVEL ZONES ===================== -->
+        <!-- solid building backing (hides pump mast within the building footprint) -->
+        <rect x="70" y="40" width="300" height="384" fill="#08233c"/>
+
+        <!-- ROOF / CONCRETE  (top) -->
+        <g class="zone t-concrete" data-target="concrete">
+          <rect class="zfill" x="70" y="40" width="300" height="78" fill="#b5b5aa"/>
+          <rect class="zedge" x="70" y="40" width="300" height="78" fill="none" stroke="#b5b5aa" stroke-width="1.5"/>
+          <!-- parapet -->
+          <rect x="70" y="40" width="300" height="10" fill="none" stroke="#b5b5aa" stroke-width="1"/>
+          <!-- slab hatch strip -->
+          <rect x="70" y="108" width="300" height="10" fill="url(#hatch)"/>
+          <!-- roof level label -->
+          <rect class="zlabel-bg" x="150" y="68" width="140" height="22" fill="#0a2540" stroke="#b5b5aa" stroke-width="0.8"/>
+          <text class="zlabel" x="220" y="83" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="13" fill="#b5b5aa" letter-spacing="1">ROOF · CONCRETE</text>
+        </g>
+
+        <!-- LEVEL 2 / PANEL INSTALLATION -->
+        <g class="zone t-formwork" data-target="panels">
+          <rect class="zfill" x="70" y="120" width="300" height="70" fill="#e8a85c"/>
+          <rect class="zedge" x="70" y="120" width="300" height="70" fill="none" stroke="#e8a85c" stroke-width="1.5"/>
+          <!-- columns -->
+          <line x1="120" y1="120" x2="120" y2="190" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <line x1="220" y1="120" x2="220" y2="190" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <line x1="320" y1="120" x2="320" y2="190" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <!-- windows -->
+          <rect x="88" y="138" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="160" y="138" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="256" y="138" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="328" y="138" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="70" y="180" width="300" height="10" fill="url(#hatch)"/>
+          <rect class="zlabel-bg" x="150" y="143" width="140" height="22" fill="#0a2540" stroke="#e8a85c" stroke-width="0.8"/>
+          <text class="zlabel" x="220" y="158" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="13" fill="#e8a85c" letter-spacing="1">LEVEL 2 · PANELS</text>
+        </g>
+
+        <!-- LEVEL 1 (formwork) -->
+        <g class="zone t-formwork" data-target="formwork">
+          <rect class="zfill" x="70" y="192" width="300" height="70" fill="#e8a85c"/>
+          <rect class="zedge" x="70" y="192" width="300" height="70" fill="none" stroke="#e8a85c" stroke-width="1.5"/>
+          <line x1="120" y1="192" x2="120" y2="262" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <line x1="220" y1="192" x2="220" y2="262" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <line x1="320" y1="192" x2="320" y2="262" stroke="#e8a85c" stroke-width="1" opacity="0.6"/>
+          <!-- windows -->
+          <rect x="88" y="208" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="160" y="208" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="256" y="208" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="328" y="208" width="24" height="34" fill="none" stroke="#e8a85c" stroke-width="0.8" opacity="0.7"/>
+          <rect x="70" y="252" width="300" height="10" fill="url(#hatch)"/>
+          <rect class="zlabel-bg" x="150" y="195" width="140" height="22" fill="#0a2540" stroke="#e8a85c" stroke-width="0.8"/>
+          <text class="zlabel" x="220" y="210" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="13" fill="#e8a85c" letter-spacing="1">LEVEL 1 · FORMWORK</text>
+        </g>
+
+        <!-- GROUND LEVEL (reo) -->
+        <g class="zone t-reo" data-target="reo">
+          <rect class="zfill" x="70" y="264" width="300" height="94" fill="#5a9fd4"/>
+          <rect class="zedge" x="70" y="264" width="300" height="94" fill="none" stroke="#5a9fd4" stroke-width="1.5"/>
+          <line x1="120" y1="264" x2="120" y2="358" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="220" y1="264" x2="220" y2="358" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="320" y1="264" x2="320" y2="358" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <!-- entry doors -->
+          <rect x="196" y="322" width="48" height="36" fill="none" stroke="#5a9fd4" stroke-width="0.9" opacity="0.8"/>
+          <line x1="220" y1="322" x2="220" y2="358" stroke="#5a9fd4" stroke-width="0.7" opacity="0.7"/>
+          <rect x="92" y="300" width="22" height="30" fill="none" stroke="#5a9fd4" stroke-width="0.8" opacity="0.7"/>
+          <rect x="326" y="300" width="22" height="30" fill="none" stroke="#5a9fd4" stroke-width="0.8" opacity="0.7"/>
+          <rect class="zlabel-bg" x="138" y="276" width="164" height="22" fill="#0a2540" stroke="#5a9fd4" stroke-width="0.8"/>
+          <text class="zlabel" x="220" y="291" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="13" fill="#5a9fd4" letter-spacing="1">GROUND LEVEL · REO + PT</text>
+        </g>
+
+        <!-- BASEMENT · GROUNDWORKS (below ground, merged) -->
+        <g class="zone t-ground" data-target="groundworks">
+          <!-- soil mass surrounding the basement box -->
+          <rect class="zfill" x="40" y="360" width="360" height="236" fill="#c8a870"/>
+          <rect x="40" y="360" width="360" height="236" fill="url(#soilpat)"/>
+          <rect class="zedge" x="40" y="360" width="360" height="236" fill="none" stroke="#c8a870" stroke-width="1.5"/>
+
+          <!-- basement box (the below-ground concrete structure) -->
+          <rect x="70" y="360" width="300" height="78" fill="#1a3a5c"/>
+          <rect x="70" y="360" width="300" height="78" fill="none" stroke="#5a9fd4" stroke-width="1.4"/>
+          <line x1="120" y1="360" x2="120" y2="438" stroke="#5a9fd4" stroke-width="0.8" opacity="0.5"/>
+          <line x1="220" y1="360" x2="220" y2="438" stroke="#5a9fd4" stroke-width="0.8" opacity="0.5"/>
+          <line x1="320" y1="360" x2="320" y2="438" stroke="#5a9fd4" stroke-width="0.8" opacity="0.5"/>
+          <!-- basement openings -->
+          <rect x="150" y="404" width="40" height="30" fill="none" stroke="#5a9fd4" stroke-width="0.8" opacity="0.6"/>
+          <rect x="250" y="404" width="40" height="30" fill="none" stroke="#5a9fd4" stroke-width="0.8" opacity="0.6"/>
+
+          <!-- blinding strip under basement slab -->
+          <rect x="70" y="438" width="300" height="8" fill="url(#hatch)" opacity="0.7"/>
+
+          <!-- pad footings under wall lines -->
+          <!-- left pad footing -->
+          <path d="M78,484 L78,464 L92,464 L92,484 L104,484 L104,512 L66,512 L66,484 Z" fill="none" stroke="#c8a870" stroke-width="1.2"/>
+          <line x1="70" y1="494" x2="100" y2="494" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="70" y1="504" x2="100" y2="504" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="76" y1="488" x2="76" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="94" y1="488" x2="94" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+
+          <!-- centre pad footing -->
+          <path d="M204,484 L204,464 L218,464 L218,484 L234,484 L234,512 L188,512 L188,484 Z" fill="none" stroke="#c8a870" stroke-width="1.2"/>
+          <line x1="192" y1="494" x2="230" y2="494" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="192" y1="504" x2="230" y2="504" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="200" y1="488" x2="200" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="222" y1="488" x2="222" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+
+          <!-- right pad footing -->
+          <path d="M334,484 L334,464 L348,464 L348,484 L360,484 L360,512 L322,512 L322,484 Z" fill="none" stroke="#c8a870" stroke-width="1.2"/>
+          <line x1="326" y1="494" x2="356" y2="494" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="326" y1="504" x2="356" y2="504" stroke="#5a9fd4" stroke-width="1" opacity="0.8"/>
+          <line x1="332" y1="488" x2="332" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+          <line x1="350" y1="488" x2="350" y2="510" stroke="#5a9fd4" stroke-width="1" opacity="0.6"/>
+
+          <!-- sub-base strata lines -->
+          <line x1="40" y1="544" x2="400" y2="544" stroke="#c8a870" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.6"/>
+          <line x1="40" y1="568" x2="400" y2="568" stroke="#c8a870" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.6"/>
+          <text x="48" y="556" font-family="'JetBrains Mono',monospace" font-size="7" fill="#c8a870" opacity="0.75">COMPACTED GRAVEL</text>
+          <text x="48" y="580" font-family="'JetBrains Mono',monospace" font-size="7" fill="#c8a870" opacity="0.6">SUBGRADE</text>
+
+          <rect class="zlabel-bg" x="120" y="372" width="200" height="22" fill="#0a2540" stroke="#c8a870" stroke-width="0.8"/>
+          <text class="zlabel" x="220" y="387" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="13" fill="#c8a870" letter-spacing="1">BASEMENT · GROUNDWORKS</text>
+        </g>
+
+        <!-- dimension line on left -->
+        <line x1="30" y1="40" x2="30" y2="358" stroke="#5b9bd5" stroke-width="0.8" opacity="0.6" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+        <text x="22" y="200" font-family="'JetBrains Mono',monospace" font-size="8" fill="#5b9bd5" opacity="0.7" transform="rotate(-90 22 200)" text-anchor="middle">SUPERSTRUCTURE</text>
+
+        <!-- ===================== TOWER CRANE (right side) ===================== -->
+        <g class="zone equip t-formwork" data-target="formwork">
+          <!-- crane base footing -->
+          <rect x="396" y="358" width="34" height="14" fill="none" stroke="#5b9bd5" stroke-width="1.2" class="zedge"/>
+          <line x1="402" y1="358" x2="402" y2="372" stroke="#5b9bd5" stroke-width="0.6" opacity="0.6"/>
+          <line x1="413" y1="358" x2="413" y2="372" stroke="#5b9bd5" stroke-width="0.6" opacity="0.6"/>
+          <line x1="424" y1="358" x2="424" y2="372" stroke="#5b9bd5" stroke-width="0.6" opacity="0.6"/>
+          <!-- mast -->
+          <rect class="zfill" x="406" y="-96" width="14" height="454" fill="#5b9bd5"/>
+          <rect x="406" y="-96" width="14" height="454" fill="none" stroke="#5b9bd5" stroke-width="1.3" class="zedge"/>
+          <!-- mast lattice -->
+          <g stroke="#5b9bd5" stroke-width="0.6" opacity="0.55">
+            <line x1="406" y1="-80" x2="420" y2="-62"/><line x1="420" y1="-80" x2="406" y2="-62"/>
+            <line x1="406" y1="-44" x2="420" y2="-26"/><line x1="420" y1="-44" x2="406" y2="-26"/>
+            <line x1="406" y1="-8" x2="420" y2="10"/><line x1="420" y1="-8" x2="406" y2="10"/>
+            <line x1="406" y1="28" x2="420" y2="46"/><line x1="420" y1="28" x2="406" y2="46"/>
+            <line x1="406" y1="64" x2="420" y2="82"/><line x1="420" y1="64" x2="406" y2="82"/>
+            <line x1="406" y1="100" x2="420" y2="118"/><line x1="420" y1="100" x2="406" y2="118"/>
+            <line x1="406" y1="160" x2="420" y2="178"/><line x1="420" y1="160" x2="406" y2="178"/>
+            <line x1="406" y1="220" x2="420" y2="238"/><line x1="420" y1="220" x2="406" y2="238"/>
+            <line x1="406" y1="280" x2="420" y2="298"/><line x1="420" y1="280" x2="406" y2="298"/>
+          </g>
+          <!-- operator cab -->
+          <rect x="402" y="-114" width="22" height="18" fill="#0a2540" stroke="#5b9bd5" stroke-width="1.2"/>
+          <!-- slewing/turntable -->
+          <rect x="404" y="-96" width="18" height="6" fill="#5b9bd5" opacity="0.4"/>
+          <!-- main jib (reaching left over building) -->
+          <line x1="413" y1="-108" x2="150" y2="-108" stroke="#5b9bd5" stroke-width="2"/>
+          <line x1="413" y1="-118" x2="150" y2="-108" stroke="#5b9bd5" stroke-width="1"/>
+          <!-- jib lattice triangulation -->
+          <g stroke="#5b9bd5" stroke-width="0.6" opacity="0.6">
+            <line x1="380" y1="-108" x2="392" y2="-114"/>
+            <line x1="340" y1="-108" x2="360" y2="-113"/>
+            <line x1="300" y1="-108" x2="320" y2="-112"/>
+            <line x1="260" y1="-108" x2="280" y2="-111"/>
+            <line x1="220" y1="-108" x2="240" y2="-110"/>
+            <line x1="185" y1="-108" x2="205" y2="-109"/>
+          </g>
+          <!-- counter jib (right) -->
+          <line x1="424" y1="-108" x2="468" y2="-108" stroke="#5b9bd5" stroke-width="2"/>
+          <line x1="424" y1="-116" x2="468" y2="-108" stroke="#5b9bd5" stroke-width="0.9"/>
+          <!-- counterweight -->
+          <rect x="456" y="-104" width="14" height="14" fill="#5b9bd5" opacity="0.5" stroke="#5b9bd5" stroke-width="1"/>
+          <!-- apex / A-frame + pendants -->
+          <polyline points="413,-108 418,-138 424,-108" fill="none" stroke="#5b9bd5" stroke-width="1.2"/>
+          <line x1="418" y1="-138" x2="160" y2="-108" stroke="#5b9bd5" stroke-width="0.7" opacity="0.7"/>
+          <line x1="418" y1="-138" x2="462" y2="-108" stroke="#5b9bd5" stroke-width="0.7" opacity="0.7"/>
+          <!-- trolley + hoist line + hook with load -->
+          <rect x="206" y="-110" width="10" height="5" fill="#5b9bd5"/>
+          <line x1="211" y1="-105" x2="211" y2="-52" stroke="#5b9bd5" stroke-width="0.9"/>
+          <path d="M208,-52 q3,5 6,0" fill="none" stroke="#5b9bd5" stroke-width="1.3"/>
+          <rect x="200" y="-50" width="22" height="10" fill="none" stroke="#5b9bd5" stroke-width="1" opacity="0.8"/>
+          <!-- label -->
+          <rect class="zlabel-bg" x="300" y="-130" width="96" height="18" fill="#0a2540" stroke="#5b9bd5" stroke-width="0.8"/>
+          <text class="zlabel" x="348" y="-117" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="10.5" fill="#5b9bd5" letter-spacing="0.8">TOWER CRANE</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- LEGEND / KEY -->
+    <div class="legend">
+      <h3>Level Key</h3>
+      <p class="intro">Tap a level to jump to the full breakdown of components and the CK scope for that stage.</p>
+
+      <div class="lrow" onclick="goTo('concrete')">
+        <div class="lswatch" style="background:var(--concrete);">01</div>
+        <div class="ltext"><div class="lname">Concrete</div><div class="ldesc">Roof slab & finished structure</div></div>
+        <span class="larrow">→</span>
+      </div>
+      <div class="lrow" onclick="goTo('panels')">
+        <div class="lswatch" style="background:var(--formwork);">02</div>
+        <div class="ltext"><div class="lname">Panel Install</div><div class="ldesc">Precast panels craned & fixed</div></div>
+        <span class="larrow">→</span>
+      </div>
+      <div class="lrow" onclick="goTo('reo')">
+        <div class="lswatch" style="background:var(--reo);">03</div>
+        <div class="ltext"><div class="lname">Reo + PT</div><div class="ldesc">Steel & post-tension at ground level</div></div>
+        <span class="larrow">→</span>
+      </div>
+      <div class="lrow" onclick="goTo('groundworks')">
+        <div class="lswatch" style="background:var(--ground);">04</div>
+        <div class="ltext"><div class="lname">Basement · Groundworks</div><div class="ldesc">Below-ground box, footings & sub-base</div></div>
+        <span class="larrow">→</span>
+      </div>
+
+      <div class="lrow" onclick="goTo('formwork')">
+        <div class="lswatch" style="background:var(--reo);color:#fff;font-size:0.8rem;">⌖</div>
+        <div class="ltext"><div class="lname">Tower Crane</div><div class="ldesc">Lifting & material handling on site</div></div>
+        <span class="larrow">→</span>
+      </div>
+      <div class="lrow" onclick="goTo('concrete')">
+        <div class="lswatch" style="background:var(--formwork);font-size:0.8rem;">↥</div>
+        <div class="ltext"><div class="lname">Placing Boom</div><div class="ldesc">Concrete pumping through the core</div></div>
+        <span class="larrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stat"><div class="snum">15+</div><div class="slbl">Years Experience</div></div>
+  <div class="stat"><div class="snum">20</div><div class="slbl">Team Members</div></div>
+  <div class="stat"><div class="snum">4</div><div class="slbl">Core Disciplines</div></div>
+  <div class="stat"><div class="snum">VIC</div><div class="slbl">Australia</div></div>
+</div>
+
+<!-- DETAIL: CONCRETE -->
+<section class="detail tinted t-concrete" id="concrete">
+  <div class="detail-in reveal">
+    <div class="d-top">
+      <span class="d-idx">Roof</span>
+      <h2 class="d-title">Concrete</h2>
+    </div>
+    <p class="d-lead">The finished structure. CK Formwork delivers the complete concrete package — from mix coordination to placement, vibration and finishing — with our own in-house pumping equipment for seamless pours on every level.</p>
+    <div class="d-grid">
+      <div class="d-components">
+        <h4>Components at this level</h4>
+        <ul>
+          <li><span class="dot"></span><span><b>Suspended slabs & roof deck</b> — placed, screeded and power-floated to spec.</span></li>
+          <li><span class="dot"></span><span><b>Columns & walls</b> — poured against formwork, vibrated for dense, void-free finish.</span></li>
+          <li><span class="dot"></span><span><b>Post-tension concrete</b> — coordinated pours around tendon profiles.</span></li>
+          <li><span class="dot"></span><span><b>Concrete pumping</b> — boom & line pumps operated in-house.</span></li>
+          <li><span class="dot"></span><span><b>Precast installation</b> — panels, beams and columns craned into place.</span></li>
+        </ul>
+      </div>
+      <div class="d-specs">
+        <div class="d-spec"><div class="d-sk">Capability</div><div class="d-sv">Concrete Pumping</div></div>
+        <div class="d-spec"><div class="d-sk">Service</div><div class="d-sv">Place & Finish</div></div>
+        <div class="d-spec"><div class="d-sk">Specialty</div><div class="d-sv">Post-Tension</div></div>
+        <div class="d-spec"><div class="d-sk">Plant</div><div class="d-sv">Cranes & Pumps</div></div>
+      </div>
+    </div>
+    <span class="backlink" onclick="goTo('building')">↑ Back to the structure</span>
+  </div>
+</section>
+
+<!-- DETAIL: PANEL INSTALLATION -->
+<section class="detail tinted t-formwork" id="panels">
+  <div class="detail-in reveal">
+    <div class="d-top">
+      <span class="d-idx">Level 02</span>
+      <h2 class="d-title">Panel Installation</h2>
+    </div>
+    <p class="d-lead">Craning precast and façade elements into place. CK Formwork handles the safe rigging, lifting and fixing of precast concrete panels — tilt-up, hollowcore and architectural — coordinated with our tower crane on site.</p>
+    <div class="d-grid">
+      <div class="d-components">
+        <h4>Components at this level</h4>
+        <ul>
+          <li><span class="dot"></span><span><b>Precast wall panels</b> — lifted, braced and aligned to the structure.</span></li>
+          <li><span class="dot"></span><span><b>Hollowcore planks</b> — suspended floor units set onto bearings.</span></li>
+          <li><span class="dot"></span><span><b>Temporary propping</b> — panel braces until permanent connections cure.</span></li>
+          <li><span class="dot"></span><span><b>Cast-in connections</b> — ferrules, plates and grouted joints.</span></li>
+          <li><span class="dot"></span><span><b>Crane coordination</b> — lift studies & rigging for safe placement.</span></li>
+        </ul>
+      </div>
+      <div class="d-specs">
+        <div class="d-spec"><div class="d-sk">Element</div><div class="d-sv">Precast Panels</div></div>
+        <div class="d-spec"><div class="d-sk">Service</div><div class="d-sv">Rig & Install</div></div>
+        <div class="d-spec"><div class="d-sk">Plant</div><div class="d-sv">Tower Crane</div></div>
+        <div class="d-spec"><div class="d-sk">Scope</div><div class="d-sv">Brace & Connect</div></div>
+      </div>
+    </div>
+    <span class="backlink" onclick="goTo('building')">↑ Back to the structure</span>
+  </div>
+</section>
+
+<!-- DETAIL: FORMWORK -->
+<section class="detail tinted t-formwork" id="formwork">
+  <div class="detail-in reveal">
+    <div class="d-top">
+      <span class="d-idx">Level 01</span>
+      <h2 class="d-title">Formwork</h2>
+    </div>
+    <p class="d-lead">The mould that shapes every pour. Our formwork teams design, supply and install all system types — from conventional plywood decks on acrow shores to engineered solutions for complex geometry.</p>
+    <div class="d-grid">
+      <div class="d-components">
+        <h4>Components at this level</h4>
+        <ul>
+          <li><span class="dot"></span><span><b>Plywood deck soffits</b> — formface ply sheeting for slab undersides.</span></li>
+          <li><span class="dot"></span><span><b>Acrow props & shores</b> — adjustable steel props carrying deck loads.</span></li>
+          <li><span class="dot"></span><span><b>Bearers & joists</b> — timber/aluminium framing grid below the ply.</span></li>
+          <li><span class="dot"></span><span><b>Wall & column forms</b> — panel systems tied to resist pour pressure.</span></li>
+          <li><span class="dot"></span><span><b>Design & construct</b> — engineered formwork to AS 3610.</span></li>
+        </ul>
+      </div>
+      <div class="d-specs">
+        <div class="d-spec"><div class="d-sk">System</div><div class="d-sv">Ply & Acrow</div></div>
+        <div class="d-spec"><div class="d-sk">Service</div><div class="d-sv">Supply & Install</div></div>
+        <div class="d-spec"><div class="d-sk">Specialty</div><div class="d-sv">Complex Geometry</div></div>
+        <div class="d-spec"><div class="d-sk">Standard</div><div class="d-sv">AS 3610</div></div>
+      </div>
+    </div>
+    <span class="backlink" onclick="goTo('building')">↑ Back to the structure</span>
+  </div>
+</section>
+
+<!-- DETAIL: REO -->
+<section class="detail tinted t-reo" id="reo">
+  <div class="detail-in reveal">
+    <div class="d-top">
+      <span class="d-idx">Ground Level</span>
+      <h2 class="d-title">Reo + Post-Tension</h2>
+    </div>
+    <p class="d-lead">The steel skeleton at ground level. CK's teams supply and fix every type of reinforcement — from bar chairs and mesh to pre-tied cages — and design & construct post-tension systems, laying out and stressing tendons to AS/NZS standards.</p>
+    <div class="d-grid">
+      <div class="d-components">
+        <h4>Components at this level</h4>
+        <ul>
+          <li><span class="dot"></span><span><b>Bottom & top mats</b> — bar layouts to engineer's drawings.</span></li>
+          <li><span class="dot"></span><span><b>Ligatures & stirrups</b> — shear reinforcement in beams & columns.</span></li>
+          <li><span class="dot"></span><span><b>Post-tension tendons</b> — duct & strand profiles, anchors & stressing.</span></li>
+          <li><span class="dot"></span><span><b>Mesh sheets</b> — SL-grade mesh for slabs on ground.</span></li>
+          <li><span class="dot"></span><span><b>Bar chairs & spacers</b> — maintaining correct cover.</span></li>
+        </ul>
+      </div>
+      <div class="d-specs">
+        <div class="d-spec"><div class="d-sk">Material</div><div class="d-sv">Rebar & Mesh</div></div>
+        <div class="d-spec"><div class="d-sk">Service</div><div class="d-sv">Supply & Fix</div></div>
+        <div class="d-spec"><div class="d-sk">Specialty</div><div class="d-sv">Post Tension</div></div>
+        <div class="d-spec"><div class="d-sk">Scope</div><div class="d-sv">Full Cage Build</div></div>
+      </div>
+    </div>
+    <span class="backlink" onclick="goTo('building')">↑ Back to the structure</span>
+  </div>
+</section>
+
+<!-- DETAIL: GROUNDWORKS -->
+<section class="detail tinted t-ground" id="groundworks">
+  <div class="detail-in reveal">
+    <div class="d-top">
+      <span class="d-idx">Basement</span>
+      <h2 class="d-title">Basement &amp; Groundworks</h2>
+    </div>
+    <p class="d-lead">Everything below ground. CK Formwork excavates and forms the below-ground basement box, then delivers the full groundworks scope beneath it — pad and strip footings, compacted sub-base, DPC membranes and blinding slabs.</p>
+    <div class="d-grid">
+      <div class="d-components">
+        <h4>Components at this level</h4>
+        <ul>
+          <li><span class="dot"></span><span><b>Basement walls & slab</b> — below-ground retaining box, formed & poured.</span></li>
+          <li><span class="dot"></span><span><b>Pad & strip footings</b> — excavated, caged and poured to depth.</span></li>
+          <li><span class="dot"></span><span><b>Compacted gravel FCR</b> — engineered fill, layered & rolled.</span></li>
+          <li><span class="dot"></span><span><b>DPC / vapour barrier</b> — damp-proof membrane under slab.</span></li>
+          <li><span class="dot"></span><span><b>Blinding slab</b> — lean-mix concrete leveling layer.</span></li>
+        </ul>
+      </div>
+      <div class="d-specs">
+        <div class="d-spec"><div class="d-sk">Footings</div><div class="d-sv">Pad & Strip</div></div>
+        <div class="d-spec"><div class="d-sk">Sub-base</div><div class="d-sv">Compacted FCR</div></div>
+        <div class="d-spec"><div class="d-sk">Membrane</div><div class="d-sv">DPC Barrier</div></div>
+        <div class="d-spec"><div class="d-sk">Blinding</div><div class="d-sv">Lean Mix</div></div>
+      </div>
+    </div>
+    <span class="backlink" onclick="goTo('building')">↑ Back to the structure</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="svc-sec" id="services">
+  <div class="svc-in">
+    <div class="tag reveal">// Capabilities</div>
+    <h2 class="reveal">Our Services</h2>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="svcn">01</span><h4>Groundworks</h4><p>Excavation, footings, compacted sub-base, DPC and blinding — the full groundworks package.</p></div>
+      <div class="svc reveal"><span class="svcn">02</span><h4>Formwork</h4><p>Supply & install of all formwork systems — conventional, engineered and proprietary.</p></div>
+      <div class="svc reveal"><span class="svcn">03</span><h4>Reinforcement</h4><p>Full reo supply & fixing — mesh, rebar, ligatures and bar chairs.</p></div>
+      <div class="svc reveal"><span class="svcn">04</span><h4>Concrete</h4><p>Placement & finishing for slabs, walls, columns and structural elements.</p></div>
+      <div class="svc reveal"><span class="svcn">05</span><h4>Post Tension</h4><p>Design & construct PT systems to AS/NZS standards, layout through stressing.</p></div>
+      <div class="svc reveal"><span class="svcn">06</span><h4>Precast Install</h4><p>Handling & installation of precast panels, beams and columns.</p></div>
+      <div class="svc reveal"><span class="svcn">07</span><h4>Concrete Pumping</h4><p>In-house pump operation for coordinated, efficient pours.</p></div>
+      <div class="svc reveal"><span class="svcn">08</span><h4>Cranes</h4><p>Crane hire & operation for precast, formwork and material handling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="proj-sec" id="projects">
+  <div class="proj-in">
+    <div class="tag reveal">// Portfolio</div>
+    <h2 class="reveal">Our Projects</h2>
+
+    <!-- CURRENT -->
+    <div class="proj-group">
+      <div class="pg-head reveal">
+        <span class="pg-dot live"></span>
+        <span class="pg-title">On Site Now</span>
+        <span class="pg-count">// Currently under construction</span>
+      </div>
+      <div class="proj-grid">
+        <div class="pcard live reveal">
+          <span class="pc-status live">● In Progress</span>
+          <div class="pc-name">Bayside Residences</div>
+          <div class="pc-loc">Mornington VIC</div>
+          <p class="pc-desc">Eight-level residential tower — full structure package including basement, post-tension slabs and precast façade panels.</p>
+          <div class="pc-meta"><span class="pc-tag">Formwork</span><span class="pc-tag">Reo + PT</span><span class="pc-tag">Concrete</span></div>
+          <div class="pc-bar"><span style="width:62%;"></span></div>
+          <div class="pc-prog"><span>STRUCTURE</span><span>62%</span></div>
+        </div>
+        <div class="pcard live reveal">
+          <span class="pc-status live">● In Progress</span>
+          <div class="pc-name">Frankston Health Hub</div>
+          <div class="pc-loc">Frankston VIC</div>
+          <p class="pc-desc">Medical facility with two-level basement car park. Groundworks, footings and suspended formwork decks self-performed.</p>
+          <div class="pc-meta"><span class="pc-tag">Groundworks</span><span class="pc-tag">Formwork</span><span class="pc-tag">Concrete</span></div>
+          <div class="pc-bar"><span style="width:38%;"></span></div>
+          <div class="pc-prog"><span>STRUCTURE</span><span>38%</span></div>
+        </div>
+        <div class="pcard live reveal">
+          <span class="pc-status live">● In Progress</span>
+          <div class="pc-name">Peninsula Trade Centre</div>
+          <div class="pc-loc">Carrum Downs VIC</div>
+          <p class="pc-desc">Large-format industrial warehouse — slab on ground, tilt-panel installation and concrete pumping across the full footprint.</p>
+          <div class="pc-meta"><span class="pc-tag">Panels</span><span class="pc-tag">Reo</span><span class="pc-tag">Pumping</span></div>
+          <div class="pc-bar"><span style="width:81%;"></span></div>
+          <div class="pc-prog"><span>STRUCTURE</span><span>81%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPCOMING -->
+    <div class="proj-group">
+      <div class="pg-head reveal">
+        <span class="pg-dot up"></span>
+        <span class="pg-title">Coming Up</span>
+        <span class="pg-count">// Awarded &amp; mobilising</span>
+      </div>
+      <div class="proj-grid">
+        <div class="pcard up reveal">
+          <span class="pc-status up">◷ Upcoming</span>
+          <div class="pc-name">Seaford Civic Plaza</div>
+          <div class="pc-loc">Seaford VIC</div>
+          <p class="pc-desc">Mixed-use civic building with basement and post-tension transfer slab. Full design &amp; construct formwork package.</p>
+          <div class="pc-meta"><span class="pc-tag">Basement</span><span class="pc-tag">PT</span><span class="pc-tag">D&amp;C</span></div>
+          <div class="pc-start">Starts Q3 2026</div>
+        </div>
+        <div class="pcard up reveal">
+          <span class="pc-status up">◷ Upcoming</span>
+          <div class="pc-name">Dandenong Apartments</div>
+          <div class="pc-loc">Dandenong VIC</div>
+          <p class="pc-desc">12-storey apartment build — tower crane erection, precast panel install and repetitive floor-cycle formwork.</p>
+          <div class="pc-meta"><span class="pc-tag">Crane</span><span class="pc-tag">Panels</span><span class="pc-tag">Formwork</span></div>
+          <div class="pc-start">Starts Q4 2026</div>
+        </div>
+        <div class="pcard up reveal">
+          <span class="pc-status up">◷ Upcoming</span>
+          <div class="pc-name">Cranbourne Logistics</div>
+          <div class="pc-loc">Cranbourne VIC</div>
+          <p class="pc-desc">Distribution facility — bulk groundworks, pad footings and large-pour slab on ground with in-house pumping.</p>
+          <div class="pc-meta"><span class="pc-tag">Groundworks</span><span class="pc-tag">Footings</span><span class="pc-tag">Concrete</span></div>
+          <div class="pc-start">Starts Q1 2027</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="contact-in">
+    <div class="cl reveal">
+      <h2>GET IN TOUCH</h2>
+      <p>CK Formwork Constructions Pty Ltd is a Victoria-based concrete structure subcontractor. Contact us to discuss your next project.</p>
+      <div class="cdet"><div class="cdi">&#128205;</div><div class="cdt"><div class="cdl">Address</div>19 Keppler Circuit, Seaford VIC 3198</div></div>
+      <div class="cdet"><div class="cdi">&#128222;</div><div class="cdt"><div class="cdl">Phone</div>(03) 9787-0884</div></div>
+      <div class="cdet"><div class="cdi">&#9993;</div><div class="cdt"><div class="cdl">Email</div>accounts@ckformwork.com.au</div></div>
+      <div class="cdet"><div class="cdi">&#128236;</div><div class="cdt"><div class="cdl">Postal</div>PO Box 4084, Mount Eliza VIC 3930</div></div>
+    </div>
+    <div class="cform reveal">
+      <h3>Project Enquiry</h3>
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="John Smith"></div>
+      <div class="fg"><label>Company</label><input type="text" placeholder="Construction Co."></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="john@company.com.au"></div>
+      <div class="fg"><label>Service Required</label><select><option>Groundworks & Footings</option><option>Formwork Supply & Install</option><option>Reinforcement</option><option>Concrete Placement</option><option>Post Tension Design & Construct</option><option>Precast Installation</option><option>Concrete Pumping</option><option>Full Package</option></select></div>
+      <div class="fg"><label>Project Details</label><textarea placeholder="Location, scope, timeline..."></textarea></div>
+      <button class="submit">Send Enquiry &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">CK <span>FORMWORK</span></div>
+  <div class="ftxt">&copy; 2025 CK Formwork Constructions Pty Ltd. All rights reserved.<br>ABN 78 136 678 781 &nbsp;|&nbsp; Seaford VIC 3198</div>
+  <div class="flinks">
+    <a href="#building">The Build</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="https://ckformworkconstructionsptyltd-hff.viewpointforcloud.com/Careers/BrowseJobs" target="_blank">Careers</a>
+  </div>
+</footer>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.zone').forEach(z=>z.classList.remove('sel'));
+  if(id!=='building'){
+    document.querySelectorAll('.zone[data-target="'+id+'"]').forEach(z=>z.classList.add('sel'));
+  }
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('#bldg .zone').forEach(z=>{
+  z.addEventListener('click',()=>goTo(z.getAttribute('data-target')));
+});
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+document.querySelectorAll('.svc.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*0.06)+'s';});
+document.querySelectorAll('.proj-grid').forEach(g=>{g.querySelectorAll('.pcard.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*0.08)+'s';});});
+</script>
+</body>
+</html>
